@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hedge Calc</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        body { font-family: -apple-system, sans-serif; padding: 20px; background: #f0f0f7; color: #1a1a1a; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        h2 { text-align: center; color: #007aff; margin-top: 0; }
+        label { font-weight: 600; display: block; margin-top: 15px; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; background: #fafafa; }
+        button { width: 100%; padding: 15px; background: #007aff; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; margin-top: 20px; cursor: pointer; }
+        #result { margin-top: 20px; padding: 15px; border-radius: 8px; background: #e8f2ff; display: none; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Hedge Calculator</h2>
+        
+        <label>Main Bet Potential Return ($):</label>
+        <input type="number" id="return1" placeholder="Amount you'd win">
+        
+        <label>Hedge Bet Odds (Decimal):</label>
+        <input type="number" id="odds2" placeholder="e.g. 3.50">
+        
+        <button onclick="calculateHedge()">Calculate Hedge</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateHedge() {
+            var payout1 = parseFloat(document.getElementById('return1').value);
+            var odds2 = parseFloat(document.getElementById('odds2').value);
+            var resultDiv = document.getElementById('result');
+
+            if (payout1 && odds2) {
+                var hedgeStake = payout1 / odds2;
+                var profit = payout1 - hedgeStake;
+                
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = "<strong>Hedge Stake:</strong> $" + hedgeStake.toFixed(2) + 
+                                     "<br><strong>Guaranteed Payout:</strong> $" + payout1.toFixed(2) +
+                                     "<br><strong>Net Profit:</strong> $" + profit.toFixed(2);
+            } else {
+                alert("Please enter both the potential return and the hedge odds.");
+            }
+        }
+    </script>
+</body>
+</html>
